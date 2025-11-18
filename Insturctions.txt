@@ -1,0 +1,28 @@
+Backend set up 
+# Activate virtual environment
+venv\Scripts\activate     # Windows
+# or
+source venv/bin/activate  # Linux
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run backend
+python app.py
+
+
+2. Extension
+
+Open chrome://extensions/ in Chrome/Brave
+
+Enable Developer mode
+
+Click Load unpacked → select the extension/ folder
+
+Flask uses CORS (Flask-CORS) to allow requests from the extension
+
+.env holds configuration like FLASK_PORT
+
+Chrome extension logs appear in the Service Worker console
+
+New context menu options can be added easily for extra functionality
