@@ -1,0 +1,12 @@
+{
+  "name": "electron-overlay",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^26.6.10",
+    "express": "^5.1.0"
+  }
+}
