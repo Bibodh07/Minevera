@@ -12,3 +12,20 @@ def judgeText (inp):
         print('wtf')
         return "Wtf chill out"
     
+
+import subprocess
+import os
+
+if __name__ == "__main__":
+    # Resolve absolute path to electronOverlay folder
+    electron_dir = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "electronOverlay")
+    )
+
+    print("Launching Electron from:", electron_dir)
+
+    # Start Electron
+    subprocess.Popen(["npm", "start"], cwd=electron_dir, shell=True)
+
+    
+    

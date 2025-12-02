@@ -33,5 +33,24 @@ app.whenReady().then(() => {
     res.json({ status: 'ok' });
   });
 
+  overlayServer.post('/overlay_input', async (req, res) => {
+    const { text } = req.body;
+
+    try {
+      // Send this input to your Flask backend
+      const response = await fetch("http://127.0.0.1:5000/api/receiveFromOverlay", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+
+      const data = await response.json();
+      res.json(data); // send Flask response back to overlay.html
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ error: "Failed to send input to backend" });
+    }
+  });
+
   overlayServer.listen(5001, () => console.log('Overlay server running on port 5001'));
 });
